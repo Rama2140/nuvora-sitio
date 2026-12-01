@@ -1127,7 +1127,9 @@ if(seen||deep){d.classList.add('no-intro');window.__noIntro=true;if(mob&&!rm&&!d
 /* el video del teclado empieza a bajar ya (720p o 1080p según la pantalla); con movimiento reducido o ahorro de datos, solo la imagen fija */
 var c=navigator.connection,slow=!!(c&&(c.saveData||/2g/.test(c.effectiveType||''))),v=document.getElementById('ivid');
 if(rm||slow||!v||!v.canPlayType||!v.canPlayType('video/mp4')){window.__introStill=true;(new Image).src='img/intro/teclado-poster.webp'}
-else{var bw=Math.max(innerWidth,Math.min(innerHeight*16/9,1.65*innerWidth));v.src='img/intro/teclado-'+(bw*Math.min(devicePixelRatio||1,2)>1400?'1080':'720')+'.mp4'}})();
+else{var bw=Math.max(innerWidth,Math.min(innerHeight*16/9,1.65*innerWidth));v.src='img/intro/teclado-'+(bw*Math.min(devicePixelRatio||1,2)>1400?'1080':'720')+'.mp4';
+/* se pide reproducir ya: el iPhone no baja el video hasta que alguien lo reproduce; si el celu no lo deja (ahorro de batería), la intro usa la imagen fija */
+v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('webkit-playsinline','');try{var pp=v.play();if(pp&&pp.catch)pp.catch(function(e){if(e&&e.name==='NotAllowedError')window.__introBlocked=1})}catch(e){}}})();
 </script>
 
 <nav class="band nv2"><div class="in">
