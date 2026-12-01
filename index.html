@@ -1283,19 +1283,19 @@ if(rm||seen||deep){d.classList.add('no-intro');window.__noIntro=true}})();
     const name=v('nombre'),txt=`Hola Nuvora! Soy ${name}${v('negocio')?' de '+v('negocio'):''}${v('ciudad')?' ('+v('ciudad')+')':''}. ${need}.${ints.length?' Me interesa: '+ints.join(', ')+'.':''} ${v('msj')} Mi WhatsApp: ${v('tel')}`;
     const wa=label=>{const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';a.textContent=label;return a};
     const lbl=btn.firstChild,orig=lbl.nodeValue;lbl.nodeValue='Enviando… ';btn.disabled=true;btn.setAttribute('aria-busy','true');ok.hidden=true;
-    let sent=false;
+    let sent=false,pend=false;
     try{
       const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
         _subject:'Nueva consulta desde la web: '+name,_template:'table',_captcha:'false',_honey:$('hp').value,
         Nombre:name,WhatsApp:v('tel'),Negocio:v('negocio')||'-',Ciudad:v('ciudad')||'-',Necesita:need,'Le interesa':ints.join(', ')||'-',Mensaje:v('msj')||'-'})});
-      const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)==='true';
+      const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)==='true';pend=/activ/i.test(j.message||'');
     }catch(err){}
     lbl.nodeValue=orig;btn.disabled=false;btn.removeAttribute('aria-busy');ok.textContent='';
     if(sent){
       ok.classList.remove('warn');ok.append('¡Gracias, '+name+'! Recibimos tu consulta y te escribimos hoy por WhatsApp. Si es urgente, también podés ');ok.appendChild(wa('escribirnos directo'));ok.append('.');
       f.reset();[...chips.children].forEach(b=>b.setAttribute('aria-pressed','false'));$('msj').dispatchEvent(new Event('input'));
     }else{
-      ok.classList.add('warn');ok.append('No pudimos enviarla por mail. Para que no se pierda, ');ok.appendChild(wa('mandala por WhatsApp'));ok.append(' y te respondemos hoy.');
+      ok.classList.add('warn');ok.append(pend?'El formulario todavía no está activado: llegó un mail de FormSubmit a '+MAIL+' para activarlo (mirá también en Spam). Mientras tanto, ':'No pudimos enviarla por mail. Para que no se pierda, ');ok.appendChild(wa('mandala por WhatsApp'));ok.append(' y te respondemos hoy.');
     }
     ok.hidden=false;
   });
