@@ -1296,10 +1296,19 @@ if(rm||seen||deep){d.classList.add('no-intro');window.__noIntro=true}})();
     const data={Nombre:name,WhatsApp:v('tel'),Negocio:v('negocio')||'-',Ciudad:v('ciudad')||'-',Necesita:need,'Le interesa':ints.join(', ')||'-',Mensaje:v('msj')||'-'};
     let sent=false,pend=false,late=false;
     try{
+      /* 1) mail con el diseño de Nuvora, armado por la función /api/contacto de Vercel */
+      if(/^http/.test(location.protocol)&&!/claude/.test(location.hostname)){
+        try{const r=await fetch('/api/contacto',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({botcheck:$('hp').value},data))});
+          const j=await r.json().catch(()=>({}));sent=r.ok&&j.success===true;}
+        catch(e){if(e.name==='AbortError')throw e}
+      }
+      /* 2) si no está configurada o falla, sale igual por Web3Forms */
+      if(!sent){
       const r=W3F_KEY
         ?await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:W3F_KEY,subject:'Nueva consulta desde la web: '+name,from_name:'Web Nuvora',botcheck:$('hp').value},data))})
         :await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({_subject:'Nueva consulta desde la web: '+name,_template:'table',_captcha:'false',_honey:$('hp').value},data))});
       const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)==='true';pend=!W3F_KEY&&/activ/i.test(j.message||'');
+      }
     }catch(err){late=err&&err.name==='AbortError'}
     clearTimeout(slow);clearTimeout(cut);wait.remove();
     lbl.nodeValue=orig;btn.disabled=false;btn.removeAttribute('aria-busy');ok.textContent='';
