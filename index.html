@@ -786,7 +786,7 @@ footer .logo img{width:40px;height:40px}
 /* v12 · hero sobrio: una sola imagen de fondo fundida */
 .hero.h3{position:relative;overflow:hidden;background:#07080f;min-height:100svh;padding-block:clamp(120px,16vh,170px) clamp(90px,12vh,130px)}
 .h3 .hbg{position:absolute;inset:0;z-index:0;overflow:hidden}
-.h3 .hbg img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:70% 50%;will-change:transform}
+.h3 .hbg img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:96% 50%;will-change:transform}
 .h3 .hsh{position:absolute;inset:0;background:linear-gradient(90deg,#07080f 0%,rgba(7,8,15,.92) 26%,rgba(7,8,15,.45) 48%,rgba(7,8,15,0) 66%),linear-gradient(180deg,rgba(7,8,15,.6) 0%,transparent 20%,transparent 72%,#07080f 100%)}
 .h3 .hgl{position:absolute;width:46vw;height:46vw;left:var(--gx,70%);top:var(--gy,50%);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(19,203,181,.14),transparent);mix-blend-mode:screen;pointer-events:none;transition:left .6s ease,top .6s ease}
 .h3>.in{position:relative;z-index:1}
@@ -905,6 +905,59 @@ details p{animation:fqin .45s cubic-bezier(.2,.8,.2,1)}
 .lfoot strong{font-size:17px;font-weight:600;color:#eef0ff;overflow-wrap:anywhere}
 @media(max-width:860px){.lcard{grid-template-columns:minmax(0,1fr);row-gap:32px}.cph{height:430px;max-width:400px;margin-inline:auto}.lfoot{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cph{height:400px}.cchip.k1{left:0;top:8%}.cchip.k2{right:0;top:44%}.cchip.k3{left:2%;bottom:4%}.lfoot>a,.lfoot>div{padding:14px 16px}.lfoot strong{font-size:16px}}
+
+/* v14 · arte nuevo en las secciones */
+#contacto{position:relative}
+#contacto>.in{position:relative;z-index:1}
+.cart{position:absolute;right:0;top:0;width:min(46vw,680px);height:auto;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(120% 95% at 85% 20%,#000 45%,transparent 75%);mask-image:radial-gradient(120% 95% at 85% 20%,#000 45%,transparent 75%);opacity:.95}
+#proyectos>.in{position:relative}
+.part{position:absolute;right:0;top:0;margin:0;width:min(42%,560px);aspect-ratio:16/6.2;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(20,30,80,.55);transform:rotate(1.2deg)}
+.part img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.part:hover img{transform:scale(1.05)}
+.clock{background:linear-gradient(180deg,rgba(17,18,26,.92),rgba(17,18,26,.78) 55%,rgba(17,18,26,.55)),url(img/n/piedra.webp) 50% 40%/cover no-repeat,#1D1D1F!important}
+.faqc>img{width:96px;height:96px;object-fit:cover;border-radius:18px;box-shadow:0 14px 30px -14px rgba(0,0,0,.8)}
+.lcard{background:linear-gradient(90deg,#07080f 0%,rgba(7,8,15,.94) 34%,rgba(7,8,15,.6) 62%,rgba(7,8,15,.35) 100%),url(img/n/portal.webp) 70% 50%/cover no-repeat,#07080f}
+#ft{background:linear-gradient(180deg,#07080f 0%,rgba(7,8,15,.9) 30%,rgba(7,8,15,.62) 100%),url(img/n/cintas.webp) 50% 65%/cover no-repeat,#07080f!important}
+@media(max-width:1000px){.cart{width:70vw;opacity:.55}.part{position:relative;width:100%;margin:0 0 22px;transform:none;aspect-ratio:16/7}}
+@media(max-width:860px){.lcard{background:linear-gradient(180deg,#07080f 0%,rgba(7,8,15,.9) 45%,rgba(7,8,15,.55) 100%),url(img/n/portal.webp) 60% 100%/cover no-repeat,#07080f}}
+@media(max-width:600px){.cart{display:none}}
+
+/* v14 · contacto como el diseño nuevo */
+#contacto h2::after{content:"";display:block;width:min(360px,46%);height:3px;border-radius:3px;margin-top:14px;background:linear-gradient(90deg,#13CBB5,rgba(108,243,213,.5) 55%,transparent)}
+.seg button{display:inline-flex;align-items:center;gap:8px}
+.seg button svg{flex:none;transition:color .3s}
+.seg button[aria-selected=true] svg{color:#6CF3D5}
+.bnote{display:flex;align-items:flex-start;gap:10px;text-align:right}
+.bnote svg{flex:none;margin-top:2px}
+.bnote p{margin:0;display:flex;flex-direction:column;gap:2px;font-size:15px;color:#1D1D1F}
+.bnote b{font-weight:600}
+.bnote span{color:#6E6E73;font-size:14px}
+.brief .f .fico{position:absolute;right:4px;bottom:10px;pointer-events:none}
+.brief #tel{padding-right:34px}
+.btn.grad{background:linear-gradient(95deg,#21A3A3 0%,#13CBB5 45%,#6CF3D5 100%);color:#06201c;border:0;box-shadow:0 14px 30px -14px rgba(19,203,181,.8);font-weight:700}
+.btn.grad:hover{transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(19,203,181,.95)}
+.btn.grad .arr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#06201c;margin-right:-10px}
+.brief .f .cnt{position:absolute;right:2px;bottom:8px;font:11px 'JetBrains Mono',monospace;color:#8b8b92;pointer-events:none}
+.brief #msj{padding-bottom:22px}
+.perks{list-style:none;margin:28px 0 0;padding:22px clamp(18px,3vw,40px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 24px;background:#fff;border:1px solid rgba(29,29,31,.07);border-radius:24px;box-shadow:0 24px 60px -44px rgba(29,29,31,.35)}
+.perks li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.3;color:#1D1D1F}
+.perks li svg{flex:none}
+.perks b{color:#13a596;font-weight:700}
+@media(max-width:1100px){.perks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.bnote{text-align:left}.perks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.perks{grid-template-columns:minmax(0,1fr)}}
+#ejemplos{isolation:isolate;overflow-x:clip}
+#ejemplos::before{content:"";position:absolute;right:0;top:0;width:min(62vw,900px);aspect-ratio:2400/1239;background:url(img/n/escultura.webp) 100% 0/cover no-repeat;opacity:.32;-webkit-mask-image:radial-gradient(90% 90% at 100% 0%,#000 30%,transparent 72%);mask-image:radial-gradient(90% 90% at 100% 0%,#000 30%,transparent 72%);pointer-events:none;z-index:-1}
+@media(max-width:760px){#ejemplos::before{width:100vw;opacity:.22}}
+/* v14 · Nuvora por dentro con fondo de luz */
+.zoom .zpin{background:#07080f url(img/n/por-dentro.webp) 50% 50%/cover no-repeat}
+.zoom .zpin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07080f 0%,transparent 14%,transparent 86%,#07080f 100%);pointer-events:none}
+.zoom .zpin>*{position:relative;z-index:1}
+.zoom .zpin>.zin{position:absolute;z-index:2}
+.zoom #ztx{color:#0b0c12}
+.zoom #ztx .g{color:#8d8f9a}
+.zoom .cap{color:#b9bccf}
+@media(max-width:760px){.zoom .zpin{background-image:url(img/n/por-dentro-m.webp)}}
 </style>
 </head>
 <body>
@@ -944,27 +997,28 @@ if(rm||seen||(location.hash&&location.hash!=='#intro'&&location.hash!=='#inicio'
 
 <div class="marq" aria-label="Rubros con los que trabajamos"><div class="track" id="track"></div></div>
 
-<section class="band lt sheet" id="contacto"><div class="in">
+<section class="band lt sheet" id="contacto"><img class="cart" src="img/n/claro.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1300" height="1039"><div class="in">
   <span class="cap"><b>●</b> Diseño, desarrollo y software para pymes · Santa Fe</span>
   <h2 class="rv">Contanos tu proyecto.<span class="g">Te respondemos hoy.</span></h2>
   <div class="stats rv"><div><b>48<sup>h</sup></b><span>propuesta escrita</span></div><div><b>7<sup>días</sup></b><span>una landing online</span></div><div><b>2</b><span>sistemas propios en uso</span></div><div><b>100<sup>%</sup></b><span>remoto, todo el país</span></div></div>
   <form class="brief rv" id="form" novalidate style="margin-top:36px">
-    <div class="btop"><div class="seg" role="tablist" id="seg"><button type="button" role="tab" aria-selected="true" data-v="Quiero vender online">Quiero vender online</button><button type="button" role="tab" aria-selected="false" data-v="Quiero que me encuentren">Quiero que me encuentren</button><button type="button" role="tab" aria-selected="false" data-v="Necesito un sistema">Necesito un sistema</button></div><small>Propuesta escrita en <b>48 h</b> · primera charla sin costo</small></div>
+    <div class="btop"><div class="seg" role="tablist" id="seg"><button type="button" role="tab" aria-selected="true" data-v="Quiero vender online"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Quiero vender online</button><button type="button" role="tab" aria-selected="false" data-v="Quiero que me encuentren"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Quiero que me encuentren</button><button type="button" role="tab" aria-selected="false" data-v="Necesito un sistema"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Necesito un sistema</button></div><div class="bnote"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13" stroke="#13CBB5" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M22 2l-7 20-4-9-9-4z" fill="#13CBB5" fill-opacity=".18" stroke="#13CBB5" stroke-width="2" stroke-linejoin="round"/></svg><p><b>Envialo y te respondemos hoy.</b><span>Sin sorpresas, solo soluciones.</span></p></div></div>
     <div class="bgrid">
       <div class="side"><h3>Tus datos</h3><small>Te escribimos por WhatsApp.</small></div>
       <div class="fields">
         <div class="f"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name" placeholder="Tu nombre" required><span class="err" id="e-nombre"></span></div>
-        <div class="f"><label for="tel">WhatsApp</label><input id="tel" type="tel" autocomplete="tel" placeholder="342 123 4567" required><span class="err" id="e-tel"></span></div>
+        <div class="f"><label for="tel">WhatsApp</label><input id="tel" type="tel" autocomplete="tel" placeholder="342 123 4567" required><svg class="fico" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span class="err" id="e-tel"></span></div>
         <div class="f"><label for="negocio">Negocio</label><input id="negocio" autocomplete="organization" placeholder="Opcional"></div>
-        <button class="btn dark" type="submit">Enviar consulta <span class="arr"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <button class="btn grad" type="submit">Enviar consulta <span class="arr"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       </div>
       <div class="side"><h3 style="font-size:16px">Me interesa</h3><small>Podés elegir varias.</small></div>
       <div class="chips2" id="chips"><button type="button" aria-pressed="false">Landing page</button><button type="button" aria-pressed="false">Sitio web</button><button type="button" aria-pressed="false">Tienda online</button><button type="button" aria-pressed="false">Turnos online</button><button type="button" aria-pressed="false">Sistema de gestión</button><button type="button" aria-pressed="false">Pagos con Mercado Pago</button><button type="button" aria-pressed="false">Mantenimiento</button></div>
       <div class="side"><h3 style="font-size:16px">¿De qué se trata?</h3><small class="req">Contanos en dos líneas</small></div>
-      <div class="fields" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="f"><label for="msj">Tu idea</label><textarea id="msj" placeholder="Ej.: tengo una barbería en Santo Tomé y quiero turnos online."></textarea></div><div class="f"><label for="ciudad">Ciudad</label><input id="ciudad" autocomplete="address-level2" placeholder="Santa Fe"></div></div>
+      <div class="fields" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="f"><label for="msj">Tu idea</label><textarea id="msj" maxlength="500" placeholder="Ej.: tengo una barbería en Santo Tomé y quiero turnos online."></textarea><span class="cnt" id="msjCnt" aria-live="polite">0/500</span></div><div class="f"><label for="ciudad">Ciudad</label><input id="ciudad" autocomplete="address-level2" placeholder="Santa Fe"></div></div>
       <div></div><div class="ok" id="ok" hidden></div>
     </div>
   </form>
+  <ul class="perks rv"><li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#1D1D1F"/></svg><span>Propuesta escrita en <b>48 h</b></span></li><li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="#1D1D1F" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" stroke="#13a596" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Primera charla <b>sin costo</b></span></li><li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10v-6z" fill="#1D1D1F"/><path d="M8.5 12l2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Soluciones a medida para tu negocio</span></li><li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" fill="#1D1D1F"/><circle cx="5.5" cy="9.5" r="2.4" fill="#1D1D1F"/><circle cx="18.5" cy="9.5" r="2.4" fill="#1D1D1F"/><path d="M6.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6zM1.5 19c0-2.6 1.7-4.6 4-4.6.6 0 1.2.1 1.7.4-.9 1.1-1.5 2.6-1.6 4.2zM22.5 19c0-2.6-1.7-4.6-4-4.6-.6 0-1.2.1-1.7.4.9 1.1 1.5 2.6 1.6 4.2z" fill="#1D1D1F"/></svg><span>Somos de Santa Fe, trabajamos remoto</span></li><li><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5c3.2-.9 5.6-.6 6 .1.6.4.9 2.8 0 6-1 3.4-3.7 6.3-6.6 8l-1.8 3-2.6-2.6-2.5-2.5L4.4 13l3-1.8c1.7-2.9 4.6-5.6 7.1-7.7z" fill="#1D1D1F"/><circle cx="15.5" cy="8.5" r="1.8" fill="#fff"/><path d="M6.5 15.5c-1.6.3-3 1.9-3 5 3.1 0 4.7-1.4 5-3" stroke="#13a596" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Impulsamos pymes y proyectos digitales</span></li></ul>
 </div></section>
 <section class="band dk clip" id="ejemplos"><div class="in">
   <div class="head rv"><div><span class="cap">Así se ve tu negocio · <b>en vivo</b></span><h2>En la compu<span class="g">y en el celular.</span></h2></div><p class="lead">Elegí un rubro y mirá cómo funcionaría tu sitio: turnos, pedidos o compras, desde cualquier pantalla. <span class="sample">Son ejemplos de muestra.</span></p></div>
@@ -976,7 +1030,7 @@ if(rm||seen||(location.hash&&location.hash!=='#intro'&&location.hash!=='#inicio'
 </div></section>
 
 
-<section class="band lt sheet" id="proyectos"><div class="in">
+<section class="band lt sheet" id="proyectos"><div class="in"><figure class="part" aria-hidden="true"><img src="img/n/terraza.webp" alt="" loading="lazy" decoding="async" width="1400" height="519"></figure>
   <span class="cap">Proyectos realizados</span>
   <h2 class="rv">Software real.<span class="g">Funcionando hoy.</span></h2>
   <div class="bento" style="margin-top:40px">
@@ -1018,10 +1072,10 @@ if(rm||seen||(location.hash&&location.hash!=='#intro'&&location.hash!=='#inicio'
     <div class="card b4 rv"><span class="cap">Con qué trabajamos</span><div class="pills" style="margin-top:6px"><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">Next.js</i><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">React</i><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">TypeScript</i><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">Supabase</i><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">PostgreSQL</i><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">Tailwind</i><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">Mercado Pago</i><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">Tiendanube</i><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">Vercel</i><i style="color:#1D1D1F;border-color:rgba(29,29,31,.12);background:#F5F5F7">PWA</i></div><p style="font-size:14px;color:#6E6E73;margin-top:16px">La misma tecnología que usan las grandes empresas, al alcance de una pyme.</p></div>
   </div>
 </div></section>
-<section class="band lt giant zoom" id="zoomSec" aria-label="Nuvora por dentro"><div class="zpin"><h2 id="ztx"><span id="zN">N</span>uvora<sup>®</sup><span class="g">por dentro.</span></h2><span class="cap" style="margin-top:40px">Anatomía de un sitio que vende ↓</span><div class="zin" aria-hidden="true"><div class="zin-in"><div class="zh"><span class="cap">Adentro de la N</span><b>Así se arma un sitio que vende.</b></div><div class="zrow"><div class="ztrack"><article class="zcard"><div class="zimg" style="--img:url(img/gen-capa-pantalla.webp)"><span class="ztag">01 · Pantalla</span></div><div class="zbody"><b>Lo que ve tu cliente</b><p>Diseño a medida, rápido en el celular y pensado para vender.</p></div></article><article class="zcard"><div class="zimg" style="--img:url(img/gen-capa-api.webp)"><span class="ztag">02 · Lógica · API</span></div><div class="zbody"><b>Lo que lo hace funcionar</b><p>Turnos, pagos, stock y avisos conectados entre sí.</p></div></article><article class="zcard"><div class="zimg" style="--img:url(img/gen-capa-nube.webp)"><span class="ztag">03 · Nube</span></div><div class="zbody"><b>Lo que lo mantiene online</b><p>Hosting, seguridad y copias de respaldo, todos los días.</p></div></article></div><div class="zdots"><i></i><i></i><i></i></div></div></div></div></div></div></section>
+<section class="band lt giant zoom" id="zoomSec" aria-label="Nuvora por dentro"><div class="zpin"><h2 id="ztx"><span id="zN">N</span>uvora<sup>®</sup><span class="g">por dentro.</span></h2><span class="cap" style="margin-top:40px">Anatomía de un sitio que vende ↓</span><div class="zin" aria-hidden="true"><div class="zin-in"><div class="zh"><span class="cap">Adentro de la N</span><b>Así se arma un sitio que vende.</b></div><div class="zrow"><div class="ztrack"><article class="zcard"><div class="zimg" style="--img:url(img/n/cubo.webp)"><span class="ztag">01 · Pantalla</span></div><div class="zbody"><b>Lo que ve tu cliente</b><p>Diseño a medida, rápido en el celular y pensado para vender.</p></div></article><article class="zcard"><div class="zimg" style="--img:url(img/n/vidrio.webp)"><span class="ztag">02 · Lógica · API</span></div><div class="zbody"><b>Lo que lo hace funcionar</b><p>Turnos, pagos, stock y avisos conectados entre sí.</p></div></article><article class="zcard"><div class="zimg" style="--img:url(img/n/torres.webp)"><span class="ztag">03 · Nube</span></div><div class="zbody"><b>Lo que lo mantiene online</b><p>Hosting, seguridad y copias de respaldo, todos los días.</p></div></article></div><div class="zdots"><i></i><i></i><i></i></div></div></div></div></div></div></section>
 
 <section class="band lt" id="preguntas"><div class="in faq">
-  <div class="rv faql"><span class="cap">Preguntas frecuentes</span><h2>Lo que más<span class="g">nos preguntan.</span></h2><div class="faqc"><img src="img/hero-chat.webp" alt="" loading="lazy" decoding="async"><div><b>¿Te quedó otra duda?</b><p>Escribinos y te respondemos el mismo día hábil.</p><a class="btn pri sm mag" href="https://wa.me/5493425550000?text=Hola%20Nuvora%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div></div></div>
+  <div class="rv faql"><span class="cap">Preguntas frecuentes</span><h2>Lo que más<span class="g">nos preguntan.</span></h2><div class="faqc"><img src="img/n/paneles.webp" alt="" loading="lazy" decoding="async" width="96" height="96"><div><b>¿Te quedó otra duda?</b><p>Escribinos y te respondemos el mismo día hábil.</p><a class="btn pri sm mag" href="https://wa.me/5493425550000?text=Hola%20Nuvora%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div></div></div>
   <div>
     <details open><summary>¿Cuánto tarda en estar listo mi sitio?</summary><p>Una landing, unos 7 días hábiles. Un sitio institucional o una tienda online, entre 2 y 4 semanas según la cantidad de secciones y productos.</p></details>
     <details><summary>¿Tengo que pagar algo todos los meses?</summary><p>El dominio (.com.ar o .com) y el hosting tienen un costo anual a tu nombre. Si usás Tiendanube, también tiene su plan mensual. El mantenimiento con nosotros es opcional.</p></details>
@@ -1678,6 +1732,10 @@ if(dlg){document.getElementById('lbxC').onclick=()=>dlg.close();document.getElem
   dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')document.getElementById('lbxN').click();if(e.key==='ArrowLeft')document.getElementById('lbxP').click()});
   dlg.addEventListener('close',()=>{if(cur){cur.classList.remove('hold')}cur=null});}
 })();
+</script>
+<script>
+/* v14 · contador de la idea */
+(function(){const t=document.getElementById('msj'),c=document.getElementById('msjCnt');if(!t||!c)return;const u=()=>{c.textContent=t.value.length+'/500'};t.addEventListener('input',u);u();})();
 </script>
 </body>
 </html>
