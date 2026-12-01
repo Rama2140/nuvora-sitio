@@ -1554,7 +1554,7 @@ if(rm||seen||deep){d.classList.add('no-intro');window.__noIntro=true}})();
 })();
 </script>
 <script type="module">
-/* Intro: teclado RGB estilo 75 % con perilla, el logo de Nuvora en 3D salta tecla por tecla y escribe NUVORA */
+/* Intro: teclado mecánico 75 % con teclas en degradé y tira RGB, el logo de Nuvora en 3D salta tecla por tecla y escribe NUVORA */
 /* three.js se descarga solo cuando la intro corre (no en el celu ni en visitas repetidas) */
 let THREE, RoundedBoxGeometry, RoomEnvironment, EffectComposer, RenderPass, UnrealBloomPass, OutputPass;
 const box = document.getElementById('intro');
@@ -1586,8 +1586,8 @@ function run() {
 
   const camera = new THREE.PerspectiveCamera(30, W() / H(), .1, 100);
   const camDir = new THREE.Vector3(.32, 1, .92).normalize();
-  const camTarget = new THREE.Vector3(0, 0, -3.2);
-  const cam = { dist: 34, tx: 0, tz: -3.2 };
+  const camTarget = new THREE.Vector3(0, 0, -2.6);
+  const cam = { dist: 34, tx: 0, tz: -2.6 };
 
   scene.add(new THREE.AmbientLight('#8a8cc0', .35));
   const sun = new THREE.DirectionalLight('#ffffff', 2.2);
@@ -1598,40 +1598,67 @@ function run() {
   scene.add(sun);
   const rim = new THREE.DirectionalLight('#13CBB5', 1.4); rim.position.set(8, 5, -8); scene.add(rim);
 
-  /* ---------- carcasa ---------- */
+  /* ---------- carcasa: aluminio oscuro con tira RGB alrededor ---------- */
   const PITCH = 1, ROWS = 6, COLS = 16;
   const kb = new THREE.Group(); scene.add(kb);
-  const caseW = COLS * PITCH + .9, caseD = ROWS * PITCH + 1.0;
-  const caseMat = new THREE.MeshStandardMaterial({ color: '#191b2e', metalness: .75, roughness: .32 });
-  const shell = new THREE.Mesh(new RoundedBoxGeometry(caseW, .9, caseD, 4, .35), caseMat);
-  shell.position.y = -.45; shell.receiveShadow = true; shell.castShadow = true; kb.add(shell);
-  const plate = new THREE.Mesh(new RoundedBoxGeometry(caseW - .5, .1, caseD - .5, 2, .05), new THREE.MeshStandardMaterial({ color: '#0b0c16', metalness: .4, roughness: .7 }));
-  plate.position.y = .02; plate.receiveShadow = true; kb.add(plate);
-  /* tira RGB lateral */
-  const stripMat = new THREE.MeshBasicMaterial({ color: '#13CBB5' });
-  const strip = new THREE.Mesh(new THREE.BoxGeometry(caseW - .9, .07, .04), stripMat);
-  strip.position.set(0, -.52, caseD / 2 + .005); kb.add(strip);
-  const strip2 = strip.clone(); strip2.material = stripMat; strip2.rotation.y = Math.PI / 2; strip2.scale.x = (caseD - .9) / (caseW - .9); strip2.position.set(caseW / 2 + .005, -.52, 0); kb.add(strip2);
+  const caseW = COLS * PITCH + 1.15, caseD = ROWS * PITCH + 1.25, caseH = 1.05;
+  const caseMat = new THREE.MeshPhysicalMaterial({ color: '#14151c', metalness: .62, roughness: .34, clearcoat: .5, clearcoatRoughness: .3 });
+  const shell = new THREE.Mesh(new RoundedBoxGeometry(caseW, caseH, caseD, 5, .42), caseMat);
+  shell.position.y = -caseH / 2; shell.receiveShadow = true; shell.castShadow = true; kb.add(shell);
+  const plate = new THREE.Mesh(new RoundedBoxGeometry(caseW - .62, .1, caseD - .62, 2, .1), new THREE.MeshStandardMaterial({ color: '#06070b', metalness: .3, roughness: .85 }));
+  plate.position.y = .03; plate.receiveShadow = true; kb.add(plate);
+  /* degradé de la tira: violeta, azul, verde agua, verde y un toque cálido atrás */
+  const ramp = (stops, w = 1024) => { const c = document.createElement('canvas'); c.width = w; c.height = 4; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, w, 0); stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, w, 4); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t; };
+  const stripTex = ramp([[0, '#8b5cf6'], [.18, '#6d6cf0'], [.36, '#21A3A3'], [.52, '#13CBB5'], [.66, '#5df08a'], [.78, '#f5a524'], [.9, '#c04ff0'], [1, '#8b5cf6']]);
+  const loop = (hw, hd, r, y, n = 240) => { const pts = []; const cs = [[hw - r, hd - r, 0], [-hw + r, hd - r, Math.PI / 2], [-hw + r, -hd + r, Math.PI], [hw - r, -hd + r, Math.PI * 1.5]];
+    cs.forEach(([cx, cz, a0]) => { for (let k = 0; k <= 12; k++) { const a = a0 + k / 12 * Math.PI / 2; pts.push(new THREE.Vector3(cx + Math.cos(a) * r, y, cz + Math.sin(a) * r)); } });
+    return new THREE.CatmullRomCurve3(pts, true, 'centripetal'); };
+  const stripMat = new THREE.MeshBasicMaterial({ map: stripTex, color: new THREE.Color(1.9, 1.9, 1.9), toneMapped: false });
+  const strip = new THREE.Mesh(new THREE.TubeGeometry(loop(caseW / 2 + .012, caseD / 2 + .012, .43, -.62), 520, .065, 10, true), stripMat); kb.add(strip);
+  const strip2 = new THREE.Mesh(new THREE.TubeGeometry(loop(caseW / 2 - .3, caseD / 2 - .3, .2, .1), 520, .022, 6, true), new THREE.MeshBasicMaterial({ map: stripTex, color: new THREE.Color(1.2, 1.2, 1.2), toneMapped: false, transparent: true, opacity: .7 })); kb.add(strip2);
+  /* luz que la tira tira sobre la mesa y sombra de contacto */
+  const halo = (w, h, blur, colorStops) => { const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), m = 1024 / (w + blur * 2.4);
+    g.shadowColor = '#fff'; g.shadowBlur = blur * m; g.shadowOffsetX = 4000; g.fillStyle = '#fff'; const rw = w * m, rh = h * m;
+    g.beginPath(); g.roundRect(512 - rw / 2 - 4000, 256 - rh / 2, rw, rh, .45 * m); g.fill();
+    g.shadowColor = 'transparent'; g.globalCompositeOperation = 'source-in';
+    if (colorStops) { const gr = g.createLinearGradient(0, 0, 1024, 0); colorStops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; } else g.fillStyle = '#fff';
+    g.fillRect(0, 0, 1024, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return { t, sw: 1024 / m, sh: 512 / m }; };
+  const spill = halo(caseW, caseD, 1.6, [[0, '#8b5cf6'], [.35, '#6d6cf0'], [.55, '#13CBB5'], [.8, '#5df08a'], [1, '#f5a524']]);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(spill.sw, spill.sh), new THREE.MeshBasicMaterial({ map: spill.t, transparent: true, opacity: .36, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, -caseH - .02, kb.position.z); scene.add(floor);
+  const sh = halo(caseW - .6, caseD - .6, .7);
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(sh.sw, sh.sh), new THREE.MeshBasicMaterial({ map: sh.t, color: '#000', transparent: true, opacity: .85, depthWrite: false }));
+  contact.rotation.x = -Math.PI / 2; contact.position.set(0, -caseH - .01, 0); scene.add(contact);
+  const sideL = new THREE.DirectionalLight('#8b5cf6', 1.1); sideL.position.set(-12, 4, 6); scene.add(sideL);
+  const sideR = new THREE.DirectionalLight('#13CBB5', 1.1); sideR.position.set(12, 4, 6); scene.add(sideR);
 
   /* ---------- distribución 75 % ---------- */
   const R = [
-    [['Esc', 1, 'acc'], [null, .25], ['F1'], ['F2'], ['F3'], ['F4'], [null, .25], ['F5'], ['F6'], ['F7'], ['F8'], [null, .25], ['F9'], ['F10'], ['F11'], ['F12'], [null, .25], ['knob', 1]],
-    [['`'], ['1'], ['2'], ['3'], ['4'], ['5'], ['6'], ['7'], ['8'], ['9'], ['0'], ['-'], ['='], ['⌫', 2, 'mod'], ['Del', 1, 'mod']],
+    [['Esc', 1, 'acc'], [null, .25], ['F1'], ['F2'], ['F3'], ['F4'], [null, .25], ['F5'], ['F6'], ['F7'], ['F8'], [null, .25], ['F9'], ['F10'], ['F11'], ['F12'], [null, .25], ['Del', 1, 'mod']],
+    [['`'], ['1'], ['2'], ['3'], ['4'], ['5'], ['6'], ['7'], ['8'], ['9'], ['0'], ['-'], ['='], ['⌫', 2, 'mod'], ['Home', 1, 'mod']],
     [['Tab', 1.5, 'mod'], ['Q'], ['W'], ['E'], ['R'], ['T'], ['Y'], ['U'], ['I'], ['O'], ['P'], ['['], [']'], ['\\', 1.5, 'mod'], ['PgUp', 1, 'mod']],
     [['Caps', 1.75, 'mod'], ['A'], ['S'], ['D'], ['F'], ['G'], ['H'], ['J'], ['K'], ['L'], [';'], ["'"], ['Enter', 2.25, 'acc'], ['PgDn', 1, 'mod']],
-    [['Shift', 2.25, 'mod'], ['Z'], ['X'], ['C'], ['V'], ['B'], ['N'], ['M'], [','], ['.'], ['/'], ['Shift', 1.75, 'mod'], ['↑', 1, 'mod'], ['End', 1, 'mod']],
-    [['Ctrl', 1.25, 'mod'], ['Win', 1.25, 'mod'], ['Alt', 1.25, 'mod'], ['', 6.25, 'sp'], ['Alt', 1, 'mod'], ['Fn', 1, 'mod'], ['Ctrl', 1, 'mod'], ['←', 1, 'mod'], ['↓', 1, 'mod'], ['→', 1, 'mod']]
+    [['Shift', 2.25, 'mod'], ['Z'], ['X'], ['C'], ['V'], ['B'], ['N'], ['M'], [','], ['.'], ['/'], ['Shift', 1.75, 'mod'], ['↑', 1, 'arr'], ['End', 1, 'mod']],
+    [['Ctrl', 1.25, 'mod'], ['Win', 1.25, 'mod'], ['Alt', 1.25, 'mod'], ['', 6.25, 'sp'], ['Alt', 1, 'mod'], ['Fn', 1, 'mod'], ['Ctrl', 1, 'mod'], ['←', 1, 'arr'], ['↓', 1, 'arr'], ['→', 1, 'arr']]
   ];
-  const COL = { alpha: '#1c1f33', mod: '#2c2f52', acc: '#13CBB5', sp: '#23263d' };
-  const LEG = { alpha: '#cfd1f5', mod: '#eef0ff', acc: '#06201c', sp: '#cfd1f5' };
+  /* teclas en degradé: violeta a la izquierda, pizarra al medio, verde agua a la derecha */
+  const KEYC = [[0, '#5228c4'], [.2, '#4126a3'], [.4, '#25264a'], [.58, '#172a3a'], [.78, '#0f4a4c'], [1, '#0c6f60']].map(([o, c]) => [o, new THREE.Color(c)]);
+  const GLOWC = [[0, '#9b6bff'], [.35, '#6d6cf0'], [.6, '#13CBB5'], [1, '#5df08a']].map(([o, c]) => [o, new THREE.Color(c)]);
+  const along = (stops, t, out) => { t = THREE.MathUtils.clamp(t, 0, 1); for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) return out.copy(stops[i - 1][1]).lerp(stops[i][1], (t - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0])); return out.copy(stops[stops.length - 1][1]); };
+  const ACC = { Esc: '#6d3df0', Enter: '#0fa392' };
+  const LEG = { alpha: '#f1f2ff', mod: '#dfe2fb', acc: '#f1f2ff', sp: '#f1f2ff', arr: '#03140d' };
+  const PROF = [[.1, .14], [.06, .1], [.03, .05], [0, 0], [0, -.05], [.02, -.08]]; /* alto y ángulo por fila (perfil esculpido) */
   const geoCache = new Map();
-  const keyGeo = w => { if (!geoCache.has(w)) geoCache.set(w, new RoundedBoxGeometry(w * PITCH - .14, .5, PITCH - .14, 3, .12)); return geoCache.get(w); };
+  const keyGeo = w => { if (geoCache.has(w)) return geoCache.get(w);
+    const bw = w * PITCH - .12, bd = PITCH - .12, h = .56, g = new RoundedBoxGeometry(bw, h, bd, 4, .1), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const s = (p.getY(i) + h / 2) / h, k = .09 * s; p.setX(i, p.getX(i) * (1 - k / (bw / 2))); p.setZ(i, p.getZ(i) * (1 - k / (bd / 2))); }
+    g.computeVertexNormals(); geoCache.set(w, g); return g; };
   const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.45, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
   const legendTex = (txt, color, big) => {
     const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d');
-    g.fillStyle = color; g.textAlign = 'left'; g.textBaseline = 'top';
-    g.font = `${big ? 600 : 500} ${txt.length > 2 ? 26 : 40}px Outfit, system-ui, sans-serif`;
-    g.fillText(txt, 18, 16);
+    g.fillStyle = color; g.textAlign = 'left'; g.textBaseline = 'top'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 2;
+    g.font = `${big ? 600 : 500} ${txt.length > 2 ? 30 : 50}px Outfit, system-ui, sans-serif`;
+    g.fillText(txt, 14, 10);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   };
   const keys = [], byLabel = {};
@@ -1643,26 +1670,23 @@ function run() {
       if (lab === null) { x += w * PITCH; return; }
       const cx = x + w * PITCH / 2, cz = z0 + r * PITCH + PITCH / 2; x += w * PITCH;
       const g = new THREE.Group(); g.position.set(cx, 0, cz); kb.add(g);
-      if (lab === 'knob') {
-        const k = new THREE.Mesh(new THREE.CylinderGeometry(.38, .4, .7, 40), new THREE.MeshStandardMaterial({ color: '#b9bbd8', metalness: .95, roughness: .25 }));
-        k.position.y = .4; k.castShadow = true; g.add(k);
-        const notch = new THREE.Mesh(new THREE.BoxGeometry(.06, .02, .22), new THREE.MeshBasicMaterial({ color: '#13CBB5' })); notch.position.set(0, .76, -.18); g.add(notch);
-        return;
-      }
-      const glow = new THREE.Mesh(new THREE.PlaneGeometry(w * PITCH + .5, PITCH + .5), new THREE.MeshBasicMaterial({ map: glowTex, color: palette[0], transparent: true, opacity: .32, blending: THREE.AdditiveBlending, depthWrite: false }));
+      const tk = (cx - x0) / (COLS * PITCH) * .86 + r / ROWS * .14;
+      const base = kind === 'acc' ? new THREE.Color(ACC[lab] || '#13CBB5') : kind === 'arr' ? new THREE.Color('#17b06e') : along(KEYC, tk, new THREE.Color());
+      if (kind === 'mod') base.lerp(new THREE.Color('#0d0f16'), .28);
+      const glowCol = along(GLOWC, tk, new THREE.Color());
+      const glow = new THREE.Mesh(new THREE.PlaneGeometry(w * PITCH + .5, PITCH + .5), new THREE.MeshBasicMaterial({ map: glowTex, color: glowCol.clone(), transparent: true, opacity: .22, blending: THREE.AdditiveBlending, depthWrite: false }));
       glow.rotation.x = -Math.PI / 2; glow.position.y = .085; g.add(glow);
-      const capMat = new THREE.MeshStandardMaterial({ color: COL[kind], metalness: .05, roughness: .55, emissive: '#000000' });
-      const cap = new THREE.Mesh(keyGeo(w), capMat); cap.position.y = .36; cap.castShadow = true; cap.receiveShadow = true;
-      const leg = new THREE.Mesh(new THREE.PlaneGeometry(.72, .72), new THREE.MeshBasicMaterial({ map: legendTex(lab, LEG[kind]), transparent: true, depthWrite: false, toneMapped: false }));
-      leg.rotation.x = -Math.PI / 2; leg.position.set(-(w * PITCH - .86) / 2, .252, 0); cap.add(leg);
+      const capMat = new THREE.MeshPhysicalMaterial({ color: base, metalness: 0, roughness: .5, clearcoat: .18, clearcoatRoughness: .45, envMapIntensity: .55, emissive: '#000000' });
+      const y0 = .37 + PROF[r][0];
+      const cap = new THREE.Mesh(keyGeo(w), capMat); cap.position.y = y0; cap.rotation.x = PROF[r][1]; cap.castShadow = true; cap.receiveShadow = true;
+      const leg = new THREE.Mesh(new THREE.PlaneGeometry(.62, .62), new THREE.MeshBasicMaterial({ map: legendTex(lab, LEG[kind]), transparent: true, depthWrite: false, toneMapped: false }));
+      leg.rotation.x = -Math.PI / 2; leg.position.set(-(w * PITCH - .8) / 2, .283, 0); cap.add(leg);
       g.add(cap);
-      const k = { g, cap, capMat, glow, leg, lab, kind, w, cx, cz, lit: 0, base: new THREE.Color(COL[kind]) };
+      const k = { g, cap, capMat, glow, glowCol, leg, lab, kind, w, cx, cz, y0, tk, lit: 0, base };
       keys.push(k); if (kind === 'alpha' && !byLabel[lab]) byLabel[lab] = k;
     });
   });
-  kb.position.z = -.3;
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 22), new THREE.MeshBasicMaterial({ map: glowTex, color: '#13CBB5', transparent: true, opacity: .16, depthWrite: false }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -.95; scene.add(floor);
+  kb.position.z = -.3; floor.position.z = contact.position.z = -.3;
   kb.rotation.y = 0;
 
   /* ---------- logo 3D ---------- */
@@ -1720,14 +1744,12 @@ function run() {
     if (!alive) return;
     const t = (performance.now() - t0) / 1000;
     keys.forEach(k => {
-      const ph = (k.cx * .14 - k.cz * .08 - t * .32) % 1, f = (ph + 1) % 1 * palette.length;
-      const a = palette[Math.floor(f) % 4], b = palette[(Math.floor(f) + 1) % 4];
-      hsl.copy(a).lerp(b, f % 1);
+      along(GLOWC, k.tk + .08 * Math.sin(t * .9 - k.cx * .22), hsl);
       k.glow.material.color.copy(hsl);
-      k.glow.material.opacity = (.18 + .08 * Math.sin(t * 1.4 + k.cx * .4)) * state.wave + k.lit * 1.2;
-      k.capMat.emissive.copy(hsl).multiplyScalar(k.lit * .55);
+      k.glow.material.opacity = (.16 + .07 * Math.sin(t * 1.4 + k.cx * .4)) * state.wave + k.lit * 1.2;
+      k.capMat.emissive.copy(hsl).multiplyScalar(.05 * state.wave + k.lit * .6);
     });
-    stripMat.color.copy(palette[Math.floor(t * 1.2) % 4]).lerp(palette[(Math.floor(t * 1.2) + 1) % 4], (t * 1.2) % 1);
+    stripTex.offset.x = -t * .06;
     blob.position.set(logo.position.x, .09, logo.position.z);
     blob.material.opacity = THREE.MathUtils.clamp(1.6 - (logo.position.y - .9) * .35, 0, 1) * .55 * (logo.visible ? 1 : 0);
     if (narrow()) { cam.tx += (logo.position.x * .9 - cam.tx) * .06; cam.tz += (logo.position.z * .4 - 3.6 - cam.tz) * .06; }
@@ -1739,7 +1761,7 @@ function run() {
   };
 
   /* ---------- coreografía ---------- */
-  const top = k => new THREE.Vector3(k.cx, .9, k.cz - .3);
+  const top = k => new THREE.Vector3(k.cx, .91 + k.y0 - .37, k.cz - .3);
   gsap.set(letters, { y: 0, yPercent: 110 });
   logo.position.set(word[0].cx - 3, 9, word[0].cz - 4); logo.visible = false;
   const tl = gsap.timeline({ paused: true, onComplete: done });
@@ -1747,8 +1769,8 @@ function run() {
   tl.to(cam, { dist: () => cam.base, duration: 1.6, ease: 'power3.inOut' }, 0);
   tl.to('.ihint', { autoAlpha: 0, duration: .4 }, .2);
   const land = (k, i, at) => {
-    tl.to(k.cap.position, { y: .24, duration: .07, ease: 'power2.in' }, at)
-      .to(k.cap.position, { y: .36, duration: .38, ease: 'back.out(1.6)' }, at + .07)
+    tl.to(k.cap.position, { y: k.y0 - .13, duration: .07, ease: 'power2.in' }, at)
+      .to(k.cap.position, { y: k.y0, duration: .38, ease: 'back.out(1.6)' }, at + .07)
       .to(k, { lit: 1, duration: .2, ease: 'power2.out' }, at)
       .to(logo.scale, { x: 1.08, y: .86, z: 1.08, duration: .07, ease: 'power2.out' }, at)
       .to(logo.scale, { x: 1, y: 1, z: 1, duration: .36, ease: 'power3.out' }, at + .07)
