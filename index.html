@@ -987,6 +987,12 @@ html.m-load #mload{display:grid}
 @keyframes mlSpin{to{transform:rotate(1turn)}}
 @keyframes mlBreath{50%{transform:scale(1.12);opacity:.75}}
 
+/* v15 · hero más centrado en compu: el alto entra en la pantalla y la compu y el celu se acercan al centro */
+@media(min-width:761px){.hero.h3{min-height:calc(100svh - 71px);padding-block:clamp(96px,12vh,140px)}}
+@media(min-width:1101px){
+  .h3 .hbg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+  .h3 .hbg img{inset:auto;top:50%;left:calc(min(100vw - 48px,50vw + 640px) - min(1560px,106vw) * .968);width:min(1560px,106vw);height:auto;margin-top:calc(min(1560px,106vw) / -3.832);object-fit:fill;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 88%,transparent 100%)}
+}
 /* v15 · celu: más aire, imágenes nítidas y sin zoom */
 html{touch-action:manipulation}
 .marq{padding-bottom:64px}
