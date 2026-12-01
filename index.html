@@ -1027,6 +1027,14 @@ html{touch-action:manipulation}
   .zbody p{font-size:13px;margin-top:4px}
   .zdots{display:none!important}
 }
+
+/* v16 · formulario por mail */
+.ok.warn{background:#fff4e5;border-color:#f3b562;color:#6b3d00;font-weight:600}
+.ok.warn a{color:#6b3d00}
+.btn.grad[disabled]{opacity:.75;cursor:progress}
+.lfoot{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.lfoot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.lfoot{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1065,7 +1073,7 @@ if(rm||seen||deep){d.classList.add('no-intro');window.__noIntro=true}})();
   <a class="btn pri" href="#contacto"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5 5.8 5.8 0 0 1-1.2-3.1c0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.5z"/></svg><span class="t">Pedir presupuesto</span></a>
 </div></nav>
 
-<a class="fwa" href="https://wa.me/5493425550000?text=Hola%20Nuvora" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5 5.8 5.8 0 0 1-1.2-3.1c0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.5z"/></svg></a><div class="prog" aria-hidden="true"></div>
+<a class="fwa" href="https://wa.me/5493425156303?text=Hola%20Nuvora" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5 5.8 5.8 0 0 1-1.2-3.1c0-1.5.8-2.2 1.1-2.5.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.5z"/></svg></a><div class="prog" aria-hidden="true"></div>
 <header class="band hero h3" id="inicio">
   <div class="hbg" aria-hidden="true"><picture><source media="(max-width:760px)" type="image/webp" srcset="img/hero-bg-m.webp"><source media="(max-width:760px)" srcset="img/hero-bg-m.jpg"><source type="image/webp" srcset="img/hero-bg.webp"><img id="hbgImg" src="img/hero-bg.jpg" alt="" fetchpriority="high" decoding="async"></picture><span class="hsh"></span><span class="hgl"></span></div>
   <div class="in">
@@ -1085,7 +1093,7 @@ if(rm||seen||deep){d.classList.add('no-intro');window.__noIntro=true}})();
   <span class="cap"><b>●</b> Diseño, desarrollo y software para pymes · Santa Fe</span>
   <h2 class="rv">Contanos tu proyecto.<span class="g">Te respondemos hoy.</span></h2>
   <div class="stats rv"><div><b>48<sup>h</sup></b><span>propuesta escrita</span></div><div><b>7<sup>días</sup></b><span>una landing online</span></div><div><b>2</b><span>sistemas propios en uso</span></div><div><b>100<sup>%</sup></b><span>remoto, todo el país</span></div></div>
-  <form class="brief rv" id="form" novalidate style="margin-top:36px">
+  <form class="brief rv" id="form" novalidate style="margin-top:36px"><input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="btop"><div class="seg" role="tablist" id="seg"><button type="button" role="tab" aria-selected="true" data-v="Quiero vender online"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Quiero vender online</button><button type="button" role="tab" aria-selected="false" data-v="Quiero que me encuentren"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Quiero que me encuentren</button><button type="button" role="tab" aria-selected="false" data-v="Necesito un sistema"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Necesito un sistema</button></div><div class="bnote"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13" stroke="#13CBB5" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M22 2l-7 20-4-9-9-4z" fill="#13CBB5" fill-opacity=".18" stroke="#13CBB5" stroke-width="2" stroke-linejoin="round"/></svg><p><b>Envialo y te respondemos hoy.</b><span>Sin sorpresas, solo soluciones.</span></p></div></div>
     <div class="bgrid">
       <div class="side"><h3>Tus datos</h3><small>Te escribimos por WhatsApp.</small></div>
@@ -1159,7 +1167,7 @@ if(rm||seen||deep){d.classList.add('no-intro');window.__noIntro=true}})();
 <section class="band lt giant zoom" id="zoomSec" aria-label="Nuvora por dentro"><div class="zpin"><h2 id="ztx"><span id="zN">N</span>uvora<sup>®</sup><span class="g">por dentro.</span></h2><span class="cap" style="margin-top:40px">Anatomía de un sitio que vende ↓</span><div class="zin" aria-hidden="true"><div class="zin-in"><div class="zh"><span class="cap">Adentro de la N</span><b>Así se arma un sitio que vende.</b></div><div class="zrow"><div class="ztrack"><article class="zcard"><div class="zimg" style="--img:url(img/n/cubo.webp)"><span class="ztag">01 · Pantalla</span></div><div class="zbody"><b data-n="01 · Pantalla">Lo que ve tu cliente</b><p>Diseño a medida, rápido en el celular y pensado para vender.</p></div></article><article class="zcard"><div class="zimg" style="--img:url(img/n/vidrio.webp)"><span class="ztag">02 · Lógica · API</span></div><div class="zbody"><b data-n="02 · Lógica · API">Lo que lo hace funcionar</b><p>Turnos, pagos, stock y avisos conectados entre sí.</p></div></article><article class="zcard"><div class="zimg" style="--img:url(img/n/torres.webp)"><span class="ztag">03 · Nube</span></div><div class="zbody"><b data-n="03 · Nube">Lo que lo mantiene online</b><p>Hosting, seguridad y copias de respaldo, todos los días.</p></div></article></div><div class="zdots"><i></i><i></i><i></i></div></div></div></div></div></div></section>
 
 <section class="band lt" id="preguntas"><div class="in faq">
-  <div class="rv faql"><span class="cap">Preguntas frecuentes</span><h2>Lo que más<span class="g">nos preguntan.</span></h2><div class="faqc"><img src="img/n/paneles.webp" alt="" loading="lazy" decoding="async" width="96" height="96"><div><b>¿Te quedó otra duda?</b><p>Escribinos y te respondemos el mismo día hábil.</p><a class="btn pri sm mag" href="https://wa.me/5493425550000?text=Hola%20Nuvora%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div></div></div>
+  <div class="rv faql"><span class="cap">Preguntas frecuentes</span><h2>Lo que más<span class="g">nos preguntan.</span></h2><div class="faqc"><img src="img/n/paneles.webp" alt="" loading="lazy" decoding="async" width="96" height="96"><div><b>¿Te quedó otra duda?</b><p>Escribinos y te respondemos el mismo día hábil.</p><a class="btn pri sm mag" href="https://wa.me/5493425156303?text=Hola%20Nuvora%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div></div></div>
   <div>
     <details open><summary>¿Cuánto tarda en estar listo mi sitio?</summary><p>Una landing, unos 7 días hábiles. Un sitio institucional o una tienda online, entre 2 y 4 semanas según la cantidad de secciones y productos.</p></details>
     <details><summary>¿Tengo que pagar algo todos los meses?</summary><p>El dominio (.com.ar o .com) y el hosting tienen un costo anual a tu nombre. Si usás Tiendanube, también tiene su plan mensual. El mantenimiento con nosotros es opcional.</p></details>
@@ -1174,7 +1182,7 @@ if(rm||seen||deep){d.classList.add('no-intro');window.__noIntro=true}})();
 
 <section class="band launch lt" id="reunion"><div class="in"><div class="lcard clip" style="margin-top:0">
   <div><span class="cap">Arranquemos</span><h2>¿Tu negocio<span class="g">ya está online?</span></h2><p class="lead" style="margin-top:18px">Escribinos hoy y en 48 h tenés una propuesta escrita, con plazos y precio cerrado.</p>
-    <div class="cta" style="margin-top:28px"><div class="row"><a class="btn pri" href="https://wa.me/5493425550000?text=Hola%20Nuvora%2C%20quiero%20consultar%20por%20un%20proyecto" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn sec" href="#contacto">Completar el formulario</a></div></div></div>
+    <div class="cta" style="margin-top:28px"><div class="row"><a class="btn pri" href="https://wa.me/5493425156303?text=Hola%20Nuvora%2C%20quiero%20consultar%20por%20un%20proyecto" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn sec" href="#contacto">Completar el formulario</a></div></div></div>
   <div class="lside"><div class="cph" aria-hidden="true">
   <div class="cph-glow"></div>
   <div class="cphone"><span class="cbtn b1"></span><span class="cbtn b2"></span><span class="cbtn b3"></span>
@@ -1188,7 +1196,7 @@ if(rm||seen||deep){d.classList.add('no-intro');window.__noIntro=true}})();
   <div class="cchip k2"><span class="ci ok">✓</span><div><small>Propuesta</small><b>Enviada en 48 h</b></div></div>
   <div class="cchip k3"><span class="ci pu">$</span><div><small>Precio</small><b>Cerrado</b></div></div>
 </div></div>
-  <div class="lfoot"><a href="https://wa.me/5493425550000" target="_blank" rel="noopener"><small>WhatsApp</small><strong>+54 9 342 555-0000</strong></a><a href="mailto:hola@nuvora.com.ar"><small>Mail</small><strong>hola@nuvora.com.ar</strong></a><div><small>Base</small><strong>Santa Fe, Argentina · todo el país</strong></div></div>
+  <div class="lfoot"><a href="https://wa.me/5493425156303" target="_blank" rel="noopener"><small>WhatsApp</small><strong>+54 9 342 515-6303</strong></a><a href="https://wa.me/5492901587397" target="_blank" rel="noopener"><small>WhatsApp · línea 2</small><strong>+54 9 2901 58-7397</strong></a><a href="mailto:nuvora.make@gmail.com"><small>Mail</small><strong>nuvora.make@gmail.com</strong></a><div><small>Base</small><strong>Santa Fe, Argentina · todo el país</strong></div></div>
 </div></div></section>
 
 
@@ -1258,21 +1266,38 @@ if(rm||seen||deep){d.classList.add('no-intro');window.__noIntro=true}})();
   document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 
 
-  /* brief: pestañas, chips y envío por WhatsApp */
+  /* brief: pestañas, chips y envío por mail (con WhatsApp de respaldo) */
   const seg=$('seg');let need='Quiero vender online';
   seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...seg.children].forEach(x=>x.setAttribute('aria-selected',x===b));need=b.dataset.v});
   const chips=$('chips');chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
   const pickChip=t=>[...chips.children].forEach(b=>{if(b.textContent===t)b.setAttribute('aria-pressed','true')});
   const f=$('form'),ok=$('ok');const v=id=>$(id).value.trim();
-  f.addEventListener('submit',e=>{
+  const MAIL='nuvora.make@gmail.com',WA='5493425156303';
+  f.addEventListener('submit',async e=>{
     e.preventDefault();let bad=false;
     $('e-nombre').textContent=v('nombre')?'':(bad=true,'Decinos cómo te llamás.');
     $('e-tel').textContent=v('tel').replace(/\D/g,'').length>=8?'':(bad=true,'Revisá el número.');
     if(bad){ok.hidden=true;return}
+    const btn=f.querySelector('button[type=submit]');if(btn.disabled)return;
     const ints=[...chips.children].filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.textContent);
-    const txt=`Hola Nuvora! Soy ${v('nombre')}${v('negocio')?' de '+v('negocio'):''}${v('ciudad')?' ('+v('ciudad')+')':''}. ${need}.${ints.length?' Me interesa: '+ints.join(', ')+'.':''} ${v('msj')} Mi WhatsApp: ${v('tel')}`;
-    const a=document.createElement('a');a.href='https://wa.me/5493425550000?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';a.textContent='abrir WhatsApp y enviar';
-    ok.textContent='¡Gracias, '+v('nombre')+'! Tu consulta está lista: tocá para ';ok.appendChild(a);ok.append('.');ok.hidden=false;
+    const name=v('nombre'),txt=`Hola Nuvora! Soy ${name}${v('negocio')?' de '+v('negocio'):''}${v('ciudad')?' ('+v('ciudad')+')':''}. ${need}.${ints.length?' Me interesa: '+ints.join(', ')+'.':''} ${v('msj')} Mi WhatsApp: ${v('tel')}`;
+    const wa=label=>{const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);a.target='_blank';a.rel='noopener';a.textContent=label;return a};
+    const lbl=btn.firstChild,orig=lbl.nodeValue;lbl.nodeValue='Enviando… ';btn.disabled=true;btn.setAttribute('aria-busy','true');ok.hidden=true;
+    let sent=false;
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+        _subject:'Nueva consulta desde la web: '+name,_template:'table',_captcha:'false',_honey:$('hp').value,
+        Nombre:name,WhatsApp:v('tel'),Negocio:v('negocio')||'-',Ciudad:v('ciudad')||'-',Necesita:need,'Le interesa':ints.join(', ')||'-',Mensaje:v('msj')||'-'})});
+      const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)==='true';
+    }catch(err){}
+    lbl.nodeValue=orig;btn.disabled=false;btn.removeAttribute('aria-busy');ok.textContent='';
+    if(sent){
+      ok.classList.remove('warn');ok.append('¡Gracias, '+name+'! Recibimos tu consulta y te escribimos hoy por WhatsApp. Si es urgente, también podés ');ok.appendChild(wa('escribirnos directo'));ok.append('.');
+      f.reset();[...chips.children].forEach(b=>b.setAttribute('aria-pressed','false'));$('msj').dispatchEvent(new Event('input'));
+    }else{
+      ok.classList.add('warn');ok.append('No pudimos enviarla por mail. Para que no se pierda, ');ok.appendChild(wa('mandala por WhatsApp'));ok.append(' y te respondemos hoy.');
+    }
+    ok.hidden=false;
   });
 
   /* relojes */
