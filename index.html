@@ -1,9 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Diseñamos y programamos sitios web, landings y tiendas online para pymes de todo el país. Estudio digital de Santa Fe, Argentina.">
 <title>Nuvora</title>
 <link rel="preload" as="image" href="img/hero-bg.webp" type="image/webp" media="(min-width:761px)">
 <meta name="theme-color" content="#07080f">
 <meta property="og:title" content="Nuvora · Sitios y tiendas online para pymes">
 <meta property="og:description" content="Diseñamos y programamos sitios, landings y tiendas online para pymes de todo el país.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://nuvora-sitio.vercel.app/img/og.jpg">
+<meta property="og:url" content="https://nuvora-sitio.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/nuvora-icono-64.png">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -503,7 +512,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-betwe
 .guar b{font:700 20px Outfit,sans-serif;letter-spacing:-.02em;display:block;margin-bottom:6px}
 .guar p{font-size:14px;color:#6E6E73}
 /* cta final */
-.launch{background:#F5F5F7;padding-bottom:0}
+.launch{background:#F5F5F7;padding-bottom:clamp(48px,7vw,100px)}
 .lcard{border-radius:44px;background:radial-gradient(900px 400px at 80% 0%,rgba(19,203,181,.25),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(115,117,165,.35),transparent 60%),#07080f;color:#eef0ff;padding:clamp(36px,6vw,90px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
 .lcard h2{font-size:clamp(40px,6vw,88px)}
 .lcard dl{margin:0;display:grid;gap:14px}
@@ -897,6 +906,8 @@ details p{animation:fqin .45s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:860px){.lcard{grid-template-columns:minmax(0,1fr);row-gap:32px}.cph{height:430px;max-width:400px;margin-inline:auto}.lfoot{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cph{height:400px}.cchip.k1{left:0;top:8%}.cchip.k2{right:0;top:44%}.cchip.k3{left:2%;bottom:4%}.lfoot>a,.lfoot>div{padding:14px 16px}.lfoot strong{font-size:16px}}
 </style>
+</head>
+<body>
 
 <div id="intro" role="img" aria-label="Intro: el logo de Nuvora salta sobre las teclas de un teclado RGB y escribe NUVORA">
   <canvas id="kbc" aria-hidden="true"></canvas>
@@ -1244,7 +1255,7 @@ if(rm||seen||(location.hash&&location.hash!=='#intro'&&location.hash!=='#inicio'
   gsap.utils.toArray('.rv').filter(el => !el.matches('.bento > *, .lstep, .gcard, details, .how-steps li')).forEach(el => gsap.from(el, { y: 70, autoAlpha: 0, filter: BL(6), ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 96%', end: 'top 66%', scrub: 1 } }));
 
   /* ---------- secciones oscuras: tarjeta que se expande ---------- */
-  document.querySelectorAll('section.clip, .lcard.clip').forEach(s => gsap.fromTo(s, { clipPath: 'inset(6% 4% 0% 4% round 44px 44px 44px 44px)' }, { clipPath: 'inset(0% 0% 0% 0% round 44px 44px 0px 0px)', ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'top 12%', scrub: true } }));
+  document.querySelectorAll('section.clip, .lcard.clip').forEach(s => gsap.fromTo(s, { clipPath: 'inset(6% 4% 0% 4% round 44px 44px 44px 44px)' }, { clipPath: s.classList.contains('lcard') ? 'inset(0% 0% 0% 0% round 44px 44px 44px 44px)' : 'inset(0% 0% 0% 0% round 44px 44px 0px 0px)', ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: s.classList.contains('lcard') ? 'top 45%' : 'top 12%', scrub: true } }));
 
   /* ---------- proyectos ---------- */
   gsap.utils.toArray('.bento > *').forEach(b => gsap.from(b, { y: 120, scale: .94, autoAlpha: 0, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 98%', end: 'top 62%', scrub: 1 } }));
@@ -1668,3 +1679,5 @@ if(dlg){document.getElementById('lbxC').onclick=()=>dlg.close();document.getElem
   dlg.addEventListener('close',()=>{if(cur){cur.classList.remove('hold')}cur=null});}
 })();
 </script>
+</body>
+</html>
